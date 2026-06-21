@@ -1,0 +1,43 @@
+﻿@model List<LaptopDSS.Models.Laptop>
+
+<div class="container mt-5">
+    <h2 class="mb-4">KẾT QUẢ GỢI Ý TỐI ƯU CHO BẠN</h2>
+    @if (ViewBag.ReturnMode == "filter")
+    {
+        <a href="/Laptop/Search" class="btn btn-secondary mb-4"><i class="bi bi-arrow-left"></i> Quay lại </a>
+    }
+    else
+    {
+        <a href="/Laptop/Dss" class="btn btn-secondary mb-4"><i class="bi bi-arrow-left"></i> Quay lại </a>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-warning">Rất tiếc, không tìm thấy chiếc laptop nào thỏa mãn các tiêu chí của bạn. Hãy thử nới lỏng ngân sách hoặc bớt yêu cầu lại nhé!</div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">@item.ModelName</h5>
+                            <h6 class="card-subtitle mb-2 text-danger font-weight-bold">Giá: @item.Price.ToString("N0") VNĐ</h6>
+                            <hr />
+                            <p class="card-text mb-1"><strong>CPU:</strong> @item.Cpu</p>
+                            <p class="card-text mb-1"><strong>RAM:</strong> @item.Ram GB</p>
+                            <p class="card-text mb-1"><strong>Ổ cứng:</strong> @item.Storage GB SSD</p>
+                            <p class="card-text mb-1"><strong>Trọng lượng:</strong> @item.Weight kg</p>
+                            <p class="card-text mb-1"><strong>Dung lượng Pin:</strong> @item.BatteryCapacity Wh</p>
+                        </div>
+                        <div class="card-footer bg-white border-top-0">
+                            <span class="badge bg-success text-white">Khuyên dùng</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

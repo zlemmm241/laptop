@@ -1,0 +1,51 @@
+﻿@model LaptopDSS.Models.UserInputs
+
+<div class="card shadow-sm p-4">
+    <h3 class="text-primary mb-3"> HỖ TRỢ TÌM KIẾM </h3>
+    
+    <hr />
+
+    <form action="/Laptop/GetRecommendations" method="post">
+        <input type="hidden" name="mode" value="dss" />
+
+        <div class="mb-4">
+            <label class="form-label fw-bold">1. Số tiền tối đa bạn có thể chi trả là bao nhiêu?</label>
+            <input type="number" name="MaxBudget" class="form-control w-50" placeholder="Nhập số tiền VNĐ">
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-bold">2. Ngành học hoặc Công việc chính hàng ngày của bạn?</label>
+            <select name="Job" class="form-select w-50">
+                <option value="VanPhong">Hành chính / Văn phòng / Kế toán</option>
+                <option value="DoHoa">Thiết kế đồ họa / Làm Video / Bản vẽ kỹ thuật</option>
+                <option value="CNTT">Lập trình viên / Học Khoa học máy tính</option>
+            </select>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-bold">3. Tần suất bạn mang máy đi lại ngoài đường (lên thư viện, đi cafe...)?</label>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="MoveFrequency" value="Nhieu" checked>
+                <label class="form-check-label">Mang đi liên tục mỗi ngày (Cần máy nhẹ, pin khỏe)</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="MoveFrequency" value="It">
+                <label class="form-check-label">Hầu như để một chỗ cố định (Cần máy màn to, khỏe, nặng cũng được)</label>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-bold">4. Hãng Máy</label>
+            <select name="SelectedBrandId" class="form-select w-50">
+                <option value="0">Tất Cả</option>
+                <option value="1">Asus</option>
+                <option value="2">Dell</option>
+                <option value="3">Apple (MacBook)</option>
+                <option value="4">MSI</option>
+                <option value="5">Lenovo</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary px-5"><i class="bi bi-magic"></i> Đưa ra gợi ý tối ưu</button>
+    </form>
+</div>
